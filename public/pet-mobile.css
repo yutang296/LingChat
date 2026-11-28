@@ -1,0 +1,10 @@
+/* 手机竖/横屏下的宠物页布局：用视口单位，旋转后自动重算 */
+@media (pointer: coarse) {
+  #pet-app {
+    --app-width: 100vw !important;
+    --app-height: 100vh !important;
+    --dialog-h: 30vh !important;
+    --avatar-size: min(70vw, 52vh) !important;
+    --chat-h: max(64px, 12vh) !important;
+  }
+}
