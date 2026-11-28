@@ -70,6 +70,24 @@ public class OverlayPetService extends Service {
         return null;
     }
 
+    /** 由 MainActivity 调用：没有悬浮窗权限就去申请，有权限就启动服务。 */
+    public static void start(android.app.Activity activity) {
+        if (!Settings.canDrawOverlays(activity)) {
+            Intent i = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    android.net.Uri.parse("package:" + activity.getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            try {
+                activity.startActivity(i);
+            } catch (Exception ignored) {
+            }
+        } else {
+            try {
+                activity.startService(new Intent(activity, OverlayPetService.class));
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
