@@ -22,7 +22,6 @@ class MainActivity : TauriActivity() {
 
     // 延迟执行，等待 Tauri WebView 创建完成
     OverlayPetService.start(this)
-    OverlayPetService.start(this)
     window.decorView.post { injectSafeAreaToWebView() }
   }
 
