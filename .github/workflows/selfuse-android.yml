@@ -81,14 +81,6 @@ jobs:
             src-tauri/gen/android/app/build.gradle.kts
           sed -i 's|<string name="app_name">LingChat</string>|<string name="app_name">LingChat·自用</string>|' \
             src-tauri/gen/android/app/src/main/res/values/strings.xml
-          python3 - <<'PY'
-          import json, pathlib
-          p = pathlib.Path("src-tauri/tauri.android.conf.json")
-          d = json.loads(p.read_text())
-          d["identifier"] = "com.noiq.lingchat.self"
-          p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
-          print("identifier ->", d["identifier"])
-          PY
 
       - run: pnpm install --frozen-lockfile
       - run: node scripts/download_emotion_model.mjs
