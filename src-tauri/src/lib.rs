@@ -676,6 +676,7 @@ pub fn run() {
             utils::log_bridge::get_log_history,
             utils::log_bridge::open_log_window,
             utils::log_bridge::is_log_window_open,
+            api::overlay::overlay_state_write,
             api::plugins::plugin_list,
             api::plugins::plugin_set_enabled,
             api::plugins::plugin_save_config,

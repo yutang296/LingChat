@@ -12,6 +12,7 @@ pub mod game;
 pub mod live2d;
 pub mod locale;
 pub mod music;
+pub mod overlay;
 pub mod pet;
 pub mod plugins;
 pub mod save;

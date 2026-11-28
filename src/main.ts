@@ -4,6 +4,7 @@ import { initializeEventProcessors } from "./core/events";
 import { initializeTauriEventListeners, initializeCastWindowListeners } from "./api/tauri-events";
 
 import App from "./App.vue";
+import { installOverlayBridge } from "./composables/overlayBridge";
 import "./assets/styles/base.css";
 import "./assets/styles/variables.css";
 import { i18n } from "./locales";
@@ -25,6 +26,8 @@ if (getCurrentWindow().label === "main") {
 const app = createApp(App);
 
 initializeEventProcessors();
+
+installOverlayBridge();
 
 // 投屏窗口是独立 webview：不注册驱动事件队列的全局监听（ai:reply 等），
 // 台词由主窗口镜像（cast:mirror）驱动，只注册投屏需要的即时状态事件。
