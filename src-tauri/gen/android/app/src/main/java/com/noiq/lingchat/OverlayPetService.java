@@ -219,7 +219,9 @@ public class OverlayPetService extends Service {
 
     /** 按比例显示立绘：宽度固定，高度按图片实际比例。 */
     private void applyScale() {
-        float scale = prefs.getFloat("scale", 1f);
+        float scale = prefs.contains("scale") ? prefs.getFloat("scale", 1f) : defaultScaleFromCharacter();
+        if (scale < 0.4f) scale = 0.4f;
+        if (scale > 2.5f) scale = 2.5f;
         int w = (int) (120 * scale * getResources().getDisplayMetrics().density);
 
         Bitmap bmp = loadAvatar(prefs.getString("emotion", ""));
@@ -236,6 +238,47 @@ public class OverlayPetService extends Service {
             p.width = w;
             p.height = w;
             petView.setLayoutParams(p);
+        }
+    }
+
+
+    /** 复用角色设置里的「桌宠缩放」(settings.yml 的 scale_p) 作为首次显示的默认值。 */
+    private float defaultScaleFromCharacter() {
+        File charsDir = new File(getExternalFilesDir(null), "game_data/characters");
+        File[] roles = charsDir.listFiles();
+        if (roles == null) {
+            return 1f;
+        }
+        for (File role : roles) {
+            if (role == null || !role.isDirectory()) {
+                continue;
+            }
+            File yml = new File(role, "settings.yml");
+            if (!yml.exists()) {
+                continue;
+            }
+            try {
+                String text = readText(yml);
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("(?m)^scale_p:\\s*([0-9.]+)").matcher(text);
+                if (m.find()) {
+                    return Float.parseFloat(m.group(1));
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        return 1f;
+    }
+
+    private String readText(File f) throws Exception {
+        try (FileInputStream in = new FileInputStream(f)) {
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                bos.write(buf, 0, n);
+            }
+            return new String(bos.toByteArray(), StandardCharsets.UTF_8);
         }
     }
 
@@ -279,6 +322,17 @@ public class OverlayPetService extends Service {
         }
     }
 
+    /** 只把窗口摘掉，服务继续跑（下次 enabled=true 时能立刻回来）。 */
+    private void hideView() {
+        if (root != null && wm != null) {
+            try {
+                wm.removeView(root);
+            } catch (Exception ignored) {
+            }
+            root = null;
+        }
+    }
+
     private void hidePet() {
         if (root != null && wm != null) {
             try {
@@ -317,6 +371,27 @@ public class OverlayPetService extends Service {
         if (o == null) {
             return;
         }
+
+        // enabled：跟随 App 里的桌宠页开关
+        if (o.has("enabled")) {
+            boolean en = o.optBoolean("enabled", true);
+            if (!en) {
+                hideView();
+                return;
+            }
+            if (root == null) {
+                showPet();
+                return;
+            }
+        }
+
+        // scale：复用设置里已有的 pet.scale
+        double sc = o.optDouble("scale", prefs.getFloat("scale", 1f));
+        if (Math.abs(sc - prefs.getFloat("scale", 1f)) > 0.01d) {
+            prefs.edit().putFloat("scale", (float) sc).apply();
+            applyScale();
+        }
+
         String emotion = o.optString("emotion", "");
         String text = o.optString("text", "");
         if (!emotion.isEmpty() && !emotion.equals(lastEmotion)) {
