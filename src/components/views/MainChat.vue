@@ -26,7 +26,7 @@
       </Button>
       <!-- 桌宠模式依赖 Windows 透明置顶窗口与 hit-test（lib.rs 为 cfg(windows)），移动端不可用 -->
       <Button
-        v-if="!isMobile()"
+        v-if="true"
         type="nav"
         icon="character"
         @click="goToPetMode"
