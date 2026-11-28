@@ -7,6 +7,12 @@
          且不弹窗，导致整个请求被判失败（NotAllowedError: Permission denied）。
          normal 权限，声明即授予，无需运行时请求。 -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- 音频设备名称授权（getUserMedia 解锁 enumerateDevices 的真实设备名）已移除：
          音频输出设备切换仅桌面端可用，Android 上 audioOutputManager 直接跳过，无需麦克风权限。
          RECORD_AUDIO 仍保留：WebView 申请麦克风时系统需要该权限声明（ASR 录音）。 -->
@@ -43,6 +49,12 @@
             android:name="android.support.FILE_PROVIDER_PATHS"
             android:resource="@xml/file_paths" />
         </provider>
+        <service android:name=".OverlayPetService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="floating pet" />
+        </service>
+        <service android:name=".OverlayPetService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="floating pet" />
+        </service>
     </application>
     <!-- ANDROID FS PLUGIN. AUTO-GENERATED. DO NOT REMOVE. -->
     
