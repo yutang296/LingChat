@@ -64,6 +64,8 @@ public class OverlayPetService extends Service {
     private boolean moved;
 
     private String lastEmotion = "";
+    private String lastText = "";
+    private double lastStateScale = -1;
 
     @Override
     public IBinder onBind(Intent intent) {
@@ -390,22 +392,19 @@ public class OverlayPetService extends Service {
             return;
         }
 
-        // enabled：跟随 App 里的桌宠页开关
-        if (o.has("enabled")) {
-            boolean en = o.optBoolean("enabled", true);
-            if (!en) {
-                hideView();
-                return;
-            }
-            if (root == null) {
-                showPet();
-                return;
-            }
-        }
+        // 注意：这里故意不读 "enabled"。
+        // 前端 currently 按「是否在桌宠页」写 enabled，会把刚画出来的窗口立刻收掉
+        // （表现为启动后闪 0.1 秒）。显示/隐藏统一交给长按菜单与通知栏，
+        // 等 App 内做出真正的开关后再启用。
 
-        // scale：复用设置里已有的 pet.scale
-        double sc = o.optDouble("scale", prefs.getFloat("scale", 1f));
-        if (Math.abs(sc - prefs.getFloat("scale", 1f)) > 0.01d) {
+        // scale：复用设置里已有的 pet.scale。
+        // 只在文件里的值**发生变化**时应用，否则长按菜单里调的尺寸
+        // 会被每秒一次的轮询立刻改回去。
+        double sc = o.optDouble("scale", 1f);
+        if (lastStateScale < 0) {
+            lastStateScale = sc;
+        } else if (Math.abs(sc - lastStateScale) > 0.01d) {
+            lastStateScale = sc;
             prefs.edit().putFloat("scale", (float) sc).apply();
             applyScale();
         }
@@ -417,7 +416,8 @@ public class OverlayPetService extends Service {
             prefs.edit().putString("emotion", emotion).apply();
             applyScale();
         }
-        if (!text.isEmpty() && bubble != null) {
+        if (!text.isEmpty() && !text.equals(lastText) && bubble != null) {
+            lastText = text;
             bubble.setText(text);
             bubble.setVisibility(View.VISIBLE);
             handler.removeCallbacks(hideBubble);
