@@ -23,7 +23,8 @@ export async function pushOverlayState() {
   try {
     const settings = useSettingsStore(pinia);
     const game: any = useGameStore(pinia);
-    const enabled = settings.pet?.overlayEnabled !== false;
+    const pet: any = settings.pet;
+    const enabled = pet?.overlayEnabled !== false;
     const role: any = game.gameRoles?.[game.mainRoleId];
     const last: any = game.dialogHistory?.[game.dialogHistory.length - 1];
     const payload = {
@@ -53,7 +54,7 @@ export function installOverlayBridge() {
         last?.content ?? "",
         last?.emotion ?? role?.emotion ?? "",
         settings.pet?.scale ?? 1,
-        settings.pet?.overlayEnabled !== false,
+        (settings.pet as any)?.overlayEnabled !== false,
       ];
     },
     () => {
