@@ -17,8 +17,6 @@ jobs:
     timeout-minutes: 120
     env:
       INTERACTIVE: "false"
-      # 自用签名（JKS / alias=lingchat / 口令=lingchat），随 workflow 一起提交
-      SIGNING_B64: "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"
       CARGO_PROFILE_RELEASE_OPT_LEVEL: "s"
       CARGO_PROFILE_RELEASE_STRIP: "true"
     steps:
@@ -47,22 +45,32 @@ jobs:
           distribution: zulu
           java-version: "21"
 
-      - name: 恢复 LFS 实体文件（data / public / icons）
+      - name: 缓存 LFS 对象（约 117MB，只在首次下载）
         id: lfs
         uses: actions/cache@v4
         with:
-          path: |
-            data
-            public
-            src-tauri/icons
-          key: lfs-v1
+          # 缓存 .git/lfs（对象库）而不是具体目录，
+          # 这样 src/assets 之类容易漏掉的 LFS 目录也不会再出问题。
+          path: .git/lfs
+          key: lfs-obj-v1
 
-      - name: 首次构建时拉取 LFS
-        if: steps.lfs.outputs.cache-hit != 'true'
+      - name: 展开 LFS 文件
         run: |
-          
+          # 不要跑 `git lfs install`：pnpm/setup 的 husky 钩子会让它报 "Hook already exists" 退出 2。
+          # 对象已在缓存里时，pull 只会做本地 checkout，不产生流量。
           git lfs pull
-          du -sh data public src-tauri/icons
+          du -sh data public src/assets src-tauri/icons
+
+      - name: 校验没有残留的 LFS 指针
+        run: |
+          BAD=$(find data public src/assets src-tauri/icons -type f -size -2k \
+            -exec grep -l --binary-files=text "git-lfs.github.com/spec" {} + 2>/dev/null | head -5)
+          if [ -n "$BAD" ]; then
+            echo "::error::存在未展开的 LFS 指针文件，会导致图片/音频缺失："
+            echo "$BAD"
+            exit 1
+          fi
+          echo "LFS 检查通过"
 
       - name: 缓存 gradle 与情绪模型
         uses: actions/cache@v4
@@ -81,26 +89,43 @@ jobs:
             src-tauri/gen/android/app/build.gradle.kts
           sed -i 's|<string name="app_name">LingChat</string>|<string name="app_name">LingChat·自用</string>|' \
             src-tauri/gen/android/app/src/main/res/values/strings.xml
+          # 注意：不要改 tauri.android.conf.json 的 identifier。
+          # Tauri CLI 会按 identifier 去 gen/android/java/<包路径>/ 找 Kotlin 源码，
+          # 只改 identifier 会导致 "Project directory ... does not exist"。
+          # 包名只改 Gradle 的 applicationId 即可（Kotlin 包路径保持不变）。
 
       - run: pnpm install --frozen-lockfile
+
+      # 仓库里只提交了 icon.png（LFS），32x32.png 等是 `tauri icon` 生成的、被 gitignore；
+      # 缺了它 `tauri::generate_context!()` 会直接 panic：
+      #   failed to open icon .../icons/32x32.png: No such file or directory
       - name: 生成图标集
         run: pnpm tauri icon src-tauri/icons/icon.png
+
       - run: node scripts/download_emotion_model.mjs
       - run: node scripts/generate-android-icons.mjs
       - run: node scripts/prepare-bundled-resources.mjs 5
 
-      - name: 解码自用签名
-        run: printf '%s' "$SIGNING_B64" | base64 -d > "$HOME/selfuse.jks" && ls -l "$HOME/selfuse.jks"
 
       - name: 构建（未签名）
         run: pnpm tauri android build --target aarch64 --apk
 
       - name: 签名
+        env:
+          KS_ALIAS: ${{ secrets.KS_ALIAS }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+          KS_KEYPASS: ${{ secrets.KS_KEYPASS }}
         run: |
           APK=$(ls src-tauri/gen/android/app/build/outputs/apk/universal/release/*-unsigned.apk | head -1)
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)
-          "$BT/apksigner" sign --ks "$HOME/selfuse.jks" --ks-key-alias lingchat \
-            --ks-pass pass:lingchat --key-pass pass:lingchat "$APK"
+          # 如果 KS_KEYPASS 没配（空），就用 storepass 当 keypass
+          export KEYPASS="${KS_KEYPASS:-$KS_PASS}"
+          "$BT/apksigner" sign \
+            --ks braille.jks \
+            --ks-key-alias "$KS_ALIAS" \
+            --ks-pass "env:KS_PASS" \
+            --key-pass "env:KEYPASS" \
+            "$APK"
           OUT="${APK%-unsigned.apk}-selfuse.apk"
           mv "$APK" "$OUT"
           echo "APK=$OUT" >> "$GITHUB_ENV"
