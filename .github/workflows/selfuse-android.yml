@@ -60,7 +60,7 @@ jobs:
       - name: 首次构建时拉取 LFS
         if: steps.lfs.outputs.cache-hit != 'true'
         run: |
-          git lfs install --local
+          
           git lfs pull
           du -sh data public src-tauri/icons
 
