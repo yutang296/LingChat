@@ -1,0 +1,129 @@
+name: selfuse-android
+
+# 只在手机上手动点「Run workflow」触发，避免 push 顺手烧额度
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: selfuse-android
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      INTERACTIVE: "false"
+      # 自用签名（JKS / alias=lingchat / 口令=lingchat），随 workflow 一起提交
+      SIGNING_B64: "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"
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: "s"
+      CARGO_PROFILE_RELEASE_STRIP: "true"
+    steps:
+      # lfs: false —— LFS 共 117MB，GitHub 免费账号 LFS 流量只有 1GB/月，
+      # 每次构建都拉一遍大约 8 次就超限。改成「首次拉取 + 缓存复用」。
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: pnpm/setup@v1
+        with:
+          runtime: node@26
+          cache: true
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          key: selfuse-android
+          cache-on-failure: true
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: "21"
+
+      - name: 恢复 LFS 实体文件（data / public / icons）
+        id: lfs
+        uses: actions/cache@v4
+        with:
+          path: |
+            data
+            public
+            src-tauri/icons
+          key: lfs-v1
+
+      - name: 首次构建时拉取 LFS
+        if: steps.lfs.outputs.cache-hit != 'true'
+        run: |
+          git lfs install --local
+          git lfs pull
+          du -sh data public src-tauri/icons
+
+      - name: 缓存 gradle 与情绪模型
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            data/third_party/emotion_model_19emo
+          key: gradle-${{ hashFiles('pnpm-lock.yaml', 'src-tauri/gen/android/**/*.gradle*') }}
+          restore-keys: gradle-
+
+      # 自用包名/应用名在这里就地改，仓库文件保持上游原样，方便以后 merge
+      - name: 打自用补丁（包名 + 应用名）
+        run: |
+          sed -i 's/applicationId = "com.noiq.lingchat"/applicationId = "com.noiq.lingchat.self"/' \
+            src-tauri/gen/android/app/build.gradle.kts
+          sed -i 's|<string name="app_name">LingChat</string>|<string name="app_name">LingChat·自用</string>|' \
+            src-tauri/gen/android/app/src/main/res/values/strings.xml
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("src-tauri/tauri.android.conf.json")
+          d = json.loads(p.read_text())
+          d["identifier"] = "com.noiq.lingchat.self"
+          p.write_text(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+          print("identifier ->", d["identifier"])
+          PY
+
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/download_emotion_model.mjs
+      - run: node scripts/generate-android-icons.mjs
+      - run: node scripts/prepare-bundled-resources.mjs 5
+
+      - name: 解码自用签名
+        run: printf '%s' "$SIGNING_B64" | base64 -d > "$HOME/selfuse.jks" && ls -l "$HOME/selfuse.jks"
+
+      - name: 构建（未签名）
+        run: pnpm tauri android build --target aarch64 --apk
+
+      - name: 签名
+        run: |
+          APK=$(ls src-tauri/gen/android/app/build/outputs/apk/universal/release/*-unsigned.apk | head -1)
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)
+          "$BT/apksigner" sign --ks "$HOME/selfuse.jks" --ks-key-alias lingchat \
+            --ks-pass pass:lingchat --key-pass pass:lingchat "$APK"
+          OUT="${APK%-unsigned.apk}-selfuse.apk"
+          mv "$APK" "$OUT"
+          echo "APK=$OUT" >> "$GITHUB_ENV"
+          ls -lh "$OUT"
+
+      - name: 发到 Releases（手机走镜像下载）
+        run: |
+          gh release view selfuse >/dev/null 2>&1 || \
+            gh release create selfuse --prerelease --title "自用构建" --notes "自动构建"
+          gh release upload selfuse "$APK" --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # artifact 存储免费额度只有 500MB，230MB 的包留一天就够，别按月累计
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apk-${{ github.run_number }}
+          retention-days: 1
+          path: src-tauri/gen/android/app/build/outputs/apk/universal/release/*.apk
