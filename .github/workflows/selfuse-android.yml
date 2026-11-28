@@ -83,6 +83,9 @@ jobs:
             src-tauri/gen/android/app/src/main/res/values/strings.xml
 
       - run: pnpm install --frozen-lockfile
+            - name: 生成图标集
+        run: pnpm tauri icon src-tauri/icons/icon.png
+
       - run: node scripts/download_emotion_model.mjs
       - run: node scripts/generate-android-icons.mjs
       - run: node scripts/prepare-bundled-resources.mjs 5
